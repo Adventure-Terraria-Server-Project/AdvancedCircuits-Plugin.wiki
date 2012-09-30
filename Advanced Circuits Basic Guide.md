@@ -1,9 +1,8 @@
-**Advanced Circuits Guide**
-
-**Introduction**
+#### Introduction
 Welcome to the Advanced Circuits plugin guide. This plugin was created for TShock using the TShockAPI and the TerrariaServerAPI. This guide will demonstrate the fundemental concepts in realizing circuitry more advanced than the current Terraria standard and will pass on the basic concepts of the plugin along with usage examples.
 
-**Basic Concepts**
+#### Basic Concepts
+
 In Vanilla Terraria all objects that can be wired together and that are useful in circuits must have wires and other components wired directly to them. To toggle a timer one must place a wire directly on said timer and connect this timer directly to a switch. In other words, wires must directly touch circuit components.
 
 In Advanced Circuits, this is not the case. Advanced Circuits introduces the concept of the "Port". A Port is one of the four adjacent tiles near your circuit component. These tiles are the tiles in the four cardinal directions directly next to your component tile. If any of these ports receive a signal, they will forward this signal to the component.
@@ -16,8 +15,8 @@ A switch or lever can give off both signals, depending on its state. All pressur
 
 These two signals can cause different things to happen. For example, a door will open when it receives a 1 signal, and then close when it receives a 0 signal. So, placing any non-red pressure plate on one side, and then a red one on another can create a one-way door, wiring-wise.
 
-**Circuit Components**
- 
+#### Circuit Components
+
 > A **Component** is any object or tile that can be connected to a circuit and provide a use or function within that circuit. A component can be wired directly (like a torch) or via port (like a timer). Examples of components are statues, switches, or torches. There is a special subclass of components called **Port Defining Components**. These components are the only ones to define ports and thus be able to accept input through input ports and provide output. Examples of Port Defining Components are switches, levers, and logic gates.
 
 Switches and levers are some of the most important components. You might think "How can these things benefit me if I have to be there flipping them on and off when I need to?" Well, you really don't need to do that with Advanced Circuits! The beauty of these components is that they will switch states upon receiving a signal.
@@ -52,7 +51,7 @@ The cross-over bridge takes the form of the spike block. What this component doe
 
 ![Crossover Bridge Pic](img/crossover bridge demo.png)
 
-**Special Circuit Components**
+#### Special Circuit Components
 
 Timers can be used within an advanced circuit just as they may be used in a vanilla one. Timers will activate upon receipt of a 1 signal. They will then send 1 signals at every interval that the timer is designed for. The timer will deactivate upon receipt of a 0 signal. Timers are Port Defining and may operate via ports and input ports.
 
