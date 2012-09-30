@@ -14,7 +14,7 @@ Circuitry components act on signals. A signal can either be a 0 or 1. Think of i
 
 A switch or lever can give off both signals, depending on its state. All pressure plates send the 1 signal, except for red pressure plates. Red pressure plates will always send a 0 signal.
 
-These to signals can cause different things to happen. For example, a door will open when it receives a 1 signal, and then close when it receives a 0 signal. So, placing any non-red pressure plate on one side, and then a red one on another can create a one-way door, wiring-wise.
+These two signals can cause different things to happen. For example, a door will open when it receives a 1 signal, and then close when it receives a 0 signal. So, placing any non-red pressure plate on one side, and then a red one on another can create a one-way door, wiring-wise.
 
 **Circuit Components**
  
