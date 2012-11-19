@@ -1,5 +1,5 @@
 #### Introduction
-Welcome to the Advanced Circuits plugin guide. This plugin was created for TShock using the TShockAPI and the TerrariaServerAPI. This guide will demonstrate the fundemental concepts in realizing circuitry more advanced than the current Terraria standard and will pass on the basic concepts of the plugin along with usage examples.
+Welcome to the Advanced Circuits plugin guide. This plugin was created for TShock using the TShockAPI and the TerrariaServerAPI. This guide will demonstrate the fundamental concepts in realizing circuitry more advanced than the current Terraria standard and will pass on the basic concepts of the plugin along with usage examples.
 
 #### Basic Concepts
 In Vanilla Terraria all objects that can be wired together and that are useful in circuits must have wires and other components wired directly to them. To toggle a timer one must place a wire directly on said timer and connect this timer directly to a switch. In other words, wires must directly touch circuit components.
@@ -20,6 +20,8 @@ These to signals can cause different things to happen. For example, a door will 
 
 _Switches_ and _levers_ are some of the most important components. You might think "How can these things benefit me if I have to be there flipping them on and off when I need to?" Well, you really don't need to do that with Advanced Circuits! The beauty of these components is that they will switch states upon receiving a signal.
 
+> Since AC 1.1, switches and levers may now forward signals. These signals, by default, will only be sent forward if they actually changed the lever or switch's state. This restriction may be bypassed with the placement of one modifier block. (Modifiers explained in Advanced Concepts.)
+
 ![Switch Toggle Demo](img/switch toggle demo.png)
 
 Before we get into logic gates, you must know about the **input filter**. The input filter is a _glass block_. When placed on a component's port, it will turn that port into an **input port**. Input ports may only receive input signals, that is signals coming from another component. A signal sent by the component with the input port will never go through the input port.
@@ -29,6 +31,8 @@ Which brings us to logic gates. Advanced Circuits introduces, using the Ports co
 The **NOT gate** is the most basic logic gate. The NOT gate takes the form of an _obsidian block_. It will perform the basic action of sending the opposite signal than it has received. To simplify this, imagine a NOT gate with one input port and one output port in use. When the input port receives a 1 signal, the output port will send a 0 signal. Keep in mind that all input ports will affect all output ports. Meaning that if you send a 1 signal into one input port, all three other output ports will send a 0 signal.
 
 ![NOT Gate Pic](img/not gate demo.png)
+
+> A NOT gate can be placed on another port defining component's output ports to automatically invert that port's output. This useful technique can be used to preserve space whilst combining two logic gates at once.
 
 The **AND gate** takes the form of _silver ore_. The AND gate requires _all of its input ports_ to be in the 1 state before it will output a 1.
 
@@ -58,6 +62,8 @@ The **cross-over bridge** takes the form of the _spike block_. What this compone
 
 The **Grandfather Clock** is a special component. The clock is Port Defining and defines ports all around itself. The clock will send a 1 signal at night and a 0 signal in the day, upon transition from one to the other. Example usage may be to automatically activate and deactivate city or home lighting upon day-night cycle change.
 
-**Statues** may be integrated very well into circuitry. Statues may be configured within the Advanced Circutis configuration options to spawn or move certain NPCS. Statues with no vanilla function may be given an Advanced Circuits function. Statues can be given one of three functions: _Move NPC_, _Spawn NPC_, or _Spawn Item_. The type of NPC to move or spawn may be specified. The type of item to spawn may be specified.
+**Statues** may be integrated very well into circuitry. Statues may be configured within the Advanced Circuits configuration options to spawn or move certain NPCS. Statues with no vanilla function may be given an Advanced Circuits function. Statues can be given one of three functions: _Move NPC_, _Spawn NPC_, or _Spawn Item_. The type of NPC to move or spawn may be specified. The type of item to spawn may be specified.
 
 **Dart Traps** are also configurable within the Advanced Circuits config. They may have their _projectile type_, _projectile damage_, _projectile speed_, their own _fire rate_, and even the _projectile offset_.
+
+**Boulders**, while not an actual component, may be triggered to roll with a 1 signal. They will always roll left unless that pathway is blocked. In that case they will roll right.
