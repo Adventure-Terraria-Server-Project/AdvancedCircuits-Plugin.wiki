@@ -66,4 +66,6 @@ The **Grandfather Clock** is a special component. The clock is Port Defining and
 
 **Dart Traps** are also configurable within the Advanced Circuits config. They may have their _projectile type_, _projectile damage_, _projectile speed_, their own _fire rate_, and even the _projectile offset_.
 
-**Boulders**, while not an actual component, may be triggered to roll with a 1 signal. They will always roll left unless that pathway is blocked. In that case they will roll right.
+**Boulders** may be triggered to roll with a 1 signal. They will always roll left unless that pathway is blocked. In that case they will roll right. They will not work in Vanilla Circuits.
+
+**Signs** will state their content to the player that triggered the circuit if they receive a 1 signal. They will not work in Vanilla Circuits.
